@@ -1,58 +1,58 @@
 -- =============================================================
--- BANCO DE DADOS I — Hotel Paraíso
--- Script 03: Criação dos índices
+-- BANCO DE DADOS I -- Hotel Paraiso
+-- Script 03: Criacao dos indices
 -- =============================================================
 
--- Índices da tabela hospedes
-CREATE INDEX idx_hospedes_nome
-    ON hospedes (nome);
+-- Indices da tabela hospede
+CREATE INDEX idx_hospede_nome
+    ON hospede (nome);
 
-CREATE INDEX idx_hospedes_cidade_estado
-    ON hospedes (cidade, estado);
+CREATE INDEX idx_hospede_cidade_estado
+    ON hospede (cidade, estado);
 
--- Índices da tabela quartos
-CREATE INDEX idx_quartos_status
-    ON quartos (status);
+-- Indices da tabela quarto
+CREATE INDEX idx_quarto_status
+    ON quarto (status);
 
-CREATE INDEX idx_quartos_tipo_quarto
-    ON quartos (tipo_quarto_id);
+CREATE INDEX idx_quarto_tipo
+    ON quarto (tipo_quarto_id);
 
--- Índices da tabela reservas
-CREATE INDEX idx_reservas_hospede
-    ON reservas (hospede_id);
+-- Indices da tabela reserva
+CREATE INDEX idx_reserva_hospede
+    ON reserva (hospede_id);
 
-CREATE INDEX idx_reservas_quarto
-    ON reservas (quarto_id);
+CREATE INDEX idx_reserva_quarto
+    ON reserva (quarto_id);
 
-CREATE INDEX idx_reservas_status
-    ON reservas (status);
+CREATE INDEX idx_reserva_status
+    ON reserva (status);
 
-CREATE INDEX idx_reservas_checkin_previsto
-    ON reservas (data_checkin_previsto);
+CREATE INDEX idx_reserva_checkin
+    ON reserva (data_checkin_previsto);
 
-CREATE INDEX idx_reservas_checkout_previsto
-    ON reservas (data_checkout_previsto);
+CREATE INDEX idx_reserva_checkout
+    ON reserva (data_checkout_previsto);
 
--- Índice composto útil para relatório de ocupação por período
-CREATE INDEX idx_reservas_periodo
-    ON reservas (data_checkin_previsto, data_checkout_previsto, status);
+-- Indice composto para consultas de ocupacao por periodo
+CREATE INDEX idx_reserva_periodo
+    ON reserva (data_checkin_previsto, data_checkout_previsto, status);
 
--- Índices da tabela consumo_servicos
+-- Indices da tabela consumo_servico
 CREATE INDEX idx_consumo_reserva
-    ON consumo_servicos (reserva_id);
+    ON consumo_servico (reserva_id);
 
 CREATE INDEX idx_consumo_servico
-    ON consumo_servicos (servico_id);
+    ON consumo_servico (servico_id);
 
 CREATE INDEX idx_consumo_data
-    ON consumo_servicos (data_consumo);
+    ON consumo_servico (data_consumo);
 
--- Índices da tabela pagamentos
-CREATE INDEX idx_pagamentos_reserva
-    ON pagamentos (reserva_id);
+-- Indices da tabela pagamento
+CREATE INDEX idx_pagamento_reserva
+    ON pagamento (reserva_id);
 
-CREATE INDEX idx_pagamentos_data
-    ON pagamentos (data_pagamento);
+CREATE INDEX idx_pagamento_data
+    ON pagamento (data_pagamento);
 
-CREATE INDEX idx_pagamentos_status
-    ON pagamentos (status);
+CREATE INDEX idx_pagamento_status
+    ON pagamento (status);

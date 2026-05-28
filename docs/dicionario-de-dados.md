@@ -1,132 +1,132 @@
-# Dicionário de Dados — Hotel Paraíso
+# Dicionario de Dados — Hotel Paraiso
 
 ---
 
-## Tabela: `hospedes`
+## Tabela: `hospede`
 
-Armazena os dados cadastrais dos hóspedes do hotel.
+Armazena os dados cadastrais dos hospedes do hotel.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador único do hóspede |
-| `nome` | VARCHAR(100) | NÃO | NOT NULL | Nome completo do hóspede |
-| `cpf` | CHAR(11) | NÃO | UNIQUE, NOT NULL | CPF sem formatação |
+| `id` | SERIAL | NAO | PK | Identificador unico do hospede |
+| `nome` | VARCHAR(100) | NAO | NOT NULL | Nome completo do hospede |
+| `cpf` | CHAR(11) | NAO | UNIQUE, NOT NULL | CPF sem formatacao (somente digitos) |
 | `email` | VARCHAR(150) | SIM | — | E-mail de contato |
 | `telefone` | VARCHAR(20) | SIM | — | Telefone com DDD |
 | `data_nascimento` | DATE | SIM | — | Data de nascimento |
 | `endereco` | VARCHAR(200) | SIM | — | Logradouro completo |
 | `cidade` | VARCHAR(100) | SIM | — | Cidade de origem |
-| `estado` | CHAR(2) | SIM | CHECK (2 letras maiúsculas) | UF |
-| `data_cadastro` | TIMESTAMP | NÃO | DEFAULT NOW() | Data/hora do cadastro |
+| `estado` | CHAR(2) | SIM | CHECK (2 letras maiusculas) | Sigla da UF |
+| `data_cadastro` | TIMESTAMP | NAO | DEFAULT NOW() | Data e hora do cadastro |
 
 ---
 
 ## Tabela: `tipo_quarto`
 
-Classifica os quartos disponíveis no hotel por categoria.
+Classifica os quartos disponiveis no hotel por categoria.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador do tipo |
-| `nome` | VARCHAR(50) | NÃO | NOT NULL, UNIQUE | Nome do tipo (ex: Solteiro, Duplo, Suíte) |
-| `descricao` | TEXT | SIM | — | Descrição das comodidades |
-| `capacidade` | SMALLINT | NÃO | CHECK > 0 | Número máximo de hóspedes |
-| `preco_diaria` | NUMERIC(10,2) | NÃO | CHECK > 0 | Valor da diária em R$ |
+| `id` | SERIAL | NAO | PK | Identificador do tipo |
+| `nome` | VARCHAR(50) | NAO | NOT NULL, UNIQUE | Nome do tipo (ex: Solteiro, Duplo, Suite) |
+| `descricao` | TEXT | SIM | — | Descricao das comodidades |
+| `capacidade` | SMALLINT | NAO | CHECK > 0 | Numero maximo de hospedes |
+| `preco_diaria` | NUMERIC(10,2) | NAO | CHECK > 0 | Valor da diaria em R$ |
 
 ---
 
-## Tabela: `quartos`
+## Tabela: `quarto`
 
-Representa cada unidade física de quarto do hotel.
+Representa cada unidade fisica de quarto do hotel.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador do quarto |
-| `numero` | CHAR(10) | NÃO | NOT NULL, UNIQUE | Número/código do quarto (ex: 101, 202A) |
-| `andar` | SMALLINT | NÃO | CHECK > 0 | Andar onde o quarto está localizado |
-| `tipo_quarto_id` | INT | NÃO | FK → tipo_quarto.id | Categoria do quarto |
-| `status` | VARCHAR(20) | NÃO | CHECK (valores fixos) | Situação atual: `DISPONIVEL`, `OCUPADO`, `MANUTENCAO`, `RESERVADO` |
+| `id` | SERIAL | NAO | PK | Identificador do quarto |
+| `numero` | CHAR(10) | NAO | NOT NULL, UNIQUE | Numero ou codigo do quarto (ex: 101, 202A) |
+| `andar` | SMALLINT | NAO | CHECK > 0 | Andar onde o quarto esta localizado |
+| `tipo_quarto_id` | INT | NAO | FK -> tipo_quarto.id | Categoria do quarto |
+| `status` | VARCHAR(20) | NAO | CHECK (valores fixos) | Situacao atual: `DISPONIVEL`, `OCUPADO`, `MANUTENCAO`, `RESERVADO` |
 
 ---
 
-## Tabela: `funcionarios`
+## Tabela: `funcionario`
 
-Cadastro dos funcionários do hotel.
+Cadastro dos funcionarios do hotel.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador do funcionário |
-| `nome` | VARCHAR(100) | NÃO | NOT NULL | Nome completo |
-| `cpf` | CHAR(11) | NÃO | UNIQUE, NOT NULL | CPF sem formatação |
-| `cargo` | VARCHAR(80) | NÃO | NOT NULL | Cargo/função exercida |
-| `salario` | NUMERIC(10,2) | SIM | CHECK ≥ 0 | Salário mensal em R$ |
-| `data_admissao` | DATE | NÃO | NOT NULL | Data de contratação |
+| `id` | SERIAL | NAO | PK | Identificador do funcionario |
+| `nome` | VARCHAR(100) | NAO | NOT NULL | Nome completo |
+| `cpf` | CHAR(11) | NAO | UNIQUE, NOT NULL | CPF sem formatacao (somente digitos) |
+| `cargo` | VARCHAR(80) | NAO | NOT NULL | Cargo ou funcao exercida |
+| `salario` | NUMERIC(10,2) | SIM | CHECK >= 0 | Salario mensal em R$ |
+| `data_admissao` | DATE | NAO | NOT NULL | Data de contratacao |
 | `data_demissao` | DATE | SIM | CHECK > data_admissao | Data de desligamento (NULL = ativo) |
 
 ---
 
-## Tabela: `reservas`
+## Tabela: `reserva`
 
-Registra as reservas realizadas pelos hóspedes.
+Registra as reservas realizadas pelos hospedes.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador da reserva |
-| `hospede_id` | INT | NÃO | FK → hospedes.id | Hóspede responsável |
-| `quarto_id` | INT | NÃO | FK → quartos.id | Quarto reservado |
-| `funcionario_id` | INT | SIM | FK → funcionarios.id | Funcionário que registrou |
-| `data_reserva` | TIMESTAMP | NÃO | DEFAULT NOW() | Momento do registro da reserva |
-| `data_checkin_previsto` | DATE | NÃO | NOT NULL | Data prevista de check-in |
-| `data_checkout_previsto` | DATE | NÃO | CHECK > checkin | Data prevista de check-out |
+| `id` | SERIAL | NAO | PK | Identificador da reserva |
+| `hospede_id` | INT | NAO | FK -> hospede.id | Hospede responsavel |
+| `quarto_id` | INT | NAO | FK -> quarto.id | Quarto reservado |
+| `funcionario_id` | INT | SIM | FK -> funcionario.id | Funcionario que registrou |
+| `data_reserva` | TIMESTAMP | NAO | DEFAULT NOW() | Momento do registro da reserva |
+| `data_checkin_previsto` | DATE | NAO | NOT NULL | Data prevista de check-in |
+| `data_checkout_previsto` | DATE | NAO | CHECK > checkin | Data prevista de check-out |
 | `data_checkin_real` | TIMESTAMP | SIM | — | Momento efetivo de check-in |
 | `data_checkout_real` | TIMESTAMP | SIM | — | Momento efetivo de check-out |
-| `status` | VARCHAR(20) | NÃO | CHECK (valores fixos) | `CONFIRMADA`, `CANCELADA`, `EM_ANDAMENTO`, `CONCLUIDA` |
-| `valor_total` | NUMERIC(10,2) | SIM | CHECK ≥ 0 | Valor total calculado da estadia + serviços |
-| `observacoes` | TEXT | SIM | — | Observações livres |
+| `status` | VARCHAR(20) | NAO | CHECK (valores fixos) | `CONFIRMADA`, `CANCELADA`, `EM_ANDAMENTO`, `CONCLUIDA` |
+| `valor_total` | NUMERIC(10,2) | SIM | CHECK >= 0 | Valor total da estadia mais servicos |
+| `observacoes` | TEXT | SIM | — | Observacoes livres |
 
 ---
 
-## Tabela: `servicos`
+## Tabela: `servico`
 
-Catálogo de serviços oferecidos pelo hotel.
+Catalogo de servicos oferecidos pelo hotel.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador do serviço |
-| `nome` | VARCHAR(100) | NÃO | NOT NULL, UNIQUE | Nome do serviço |
-| `descricao` | TEXT | SIM | — | Descrição detalhada |
-| `preco` | NUMERIC(10,2) | NÃO | CHECK > 0 | Preço unitário em R$ |
-| `categoria` | VARCHAR(30) | NÃO | CHECK (valores fixos) | `RESTAURANTE`, `SPA`, `LAVANDERIA`, `TRANSPORTE`, `OUTROS` |
+| `id` | SERIAL | NAO | PK | Identificador do servico |
+| `nome` | VARCHAR(100) | NAO | NOT NULL, UNIQUE | Nome do servico |
+| `descricao` | TEXT | SIM | — | Descricao detalhada |
+| `preco` | NUMERIC(10,2) | NAO | CHECK > 0 | Preco unitario em R$ |
+| `categoria` | VARCHAR(30) | NAO | CHECK (valores fixos) | `RESTAURANTE`, `SPA`, `LAVANDERIA`, `TRANSPORTE`, `OUTROS` |
 
 ---
 
-## Tabela: `consumo_servicos`
+## Tabela: `consumo_servico`
 
-Registra os serviços consumidos durante cada reserva.
+Registra os servicos consumidos durante cada reserva.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador do consumo |
-| `reserva_id` | INT | NÃO | FK → reservas.id | Reserva vinculada |
-| `servico_id` | INT | NÃO | FK → servicos.id | Serviço consumido |
-| `funcionario_id` | INT | SIM | FK → funcionarios.id | Funcionário que registrou o consumo |
-| `quantidade` | SMALLINT | NÃO | CHECK > 0 | Quantidade consumida |
-| `valor_unitario` | NUMERIC(10,2) | NÃO | CHECK > 0 | Preço no momento do consumo |
-| `data_consumo` | TIMESTAMP | NÃO | DEFAULT NOW() | Data/hora do consumo |
+| `id` | SERIAL | NAO | PK | Identificador do consumo |
+| `reserva_id` | INT | NAO | FK -> reserva.id | Reserva vinculada |
+| `servico_id` | INT | NAO | FK -> servico.id | Servico consumido |
+| `funcionario_id` | INT | SIM | FK -> funcionario.id | Funcionario que registrou o consumo |
+| `quantidade` | SMALLINT | NAO | CHECK > 0 | Quantidade consumida |
+| `valor_unitario` | NUMERIC(10,2) | NAO | CHECK > 0 | Preco no momento do consumo |
+| `data_consumo` | TIMESTAMP | NAO | DEFAULT NOW() | Data e hora do consumo |
 
-> **Nota:** `valor_unitario` é registrado no momento do consumo para preservar o histórico financeiro, independentemente de alterações futuras no preço do serviço.
+> **Nota:** `valor_unitario` e registrado no momento do consumo para preservar o historico financeiro, independentemente de alteracoes futuras no preco do servico.
 
 ---
 
-## Tabela: `pagamentos`
+## Tabela: `pagamento`
 
 Registra os pagamentos realizados por reserva.
 
-| Coluna | Tipo | Nulo | Restrições | Descrição |
+| Coluna | Tipo | Nulo | Restricoes | Descricao |
 |--------|------|------|------------|-----------|
-| `id` | SERIAL | NÃO | PK | Identificador do pagamento |
-| `reserva_id` | INT | NÃO | FK → reservas.id | Reserva correspondente |
-| `data_pagamento` | TIMESTAMP | NÃO | DEFAULT NOW() | Momento do pagamento |
-| `valor` | NUMERIC(10,2) | NÃO | CHECK > 0 | Valor pago em R$ |
-| `forma_pagamento` | VARCHAR(20) | NÃO | CHECK (valores fixos) | `CREDITO`, `DEBITO`, `PIX`, `DINHEIRO`, `TRANSFERENCIA` |
-| `status` | VARCHAR(20) | NÃO | DEFAULT 'PENDENTE' | `PENDENTE`, `PAGO`, `ESTORNADO` |
+| `id` | SERIAL | NAO | PK | Identificador do pagamento |
+| `reserva_id` | INT | NAO | FK -> reserva.id | Reserva correspondente |
+| `data_pagamento` | TIMESTAMP | NAO | DEFAULT NOW() | Momento do pagamento |
+| `valor` | NUMERIC(10,2) | NAO | CHECK > 0 | Valor pago em R$ |
+| `forma_pagamento` | VARCHAR(20) | NAO | CHECK (valores fixos) | `CREDITO`, `DEBITO`, `PIX`, `DINHEIRO`, `TRANSFERENCIA` |
+| `status` | VARCHAR(20) | NAO | DEFAULT 'PENDENTE' | `PENDENTE`, `PAGO`, `ESTORNADO` |

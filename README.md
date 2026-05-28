@@ -1,47 +1,57 @@
-# 🏨 Sistema de Gerenciamento Hoteleiro — Hotel Paraíso
+# Sistema de Gerenciamento Hoteleiro — Hotel Paraiso
 
-> Trabalho Final A1 — Banco de Dados I | Ciência da Computação | UNOESC São Miguel do Oeste — 2026/01
+> Trabalho Final A1 — Banco de Dados I | Ciencia da Computacao | UNOESC Sao Miguel do Oeste — 2026/01
 > Professor: Roberson Junior Fernandes Alves
 
 ---
 
 ## Resumo
 
-O **Hotel Paraíso** é um sistema fictício de gerenciamento hoteleiro desenvolvido como trabalho final da disciplina de Banco de Dados I. O projeto modela e implementa o banco de dados relacional que suporta o ciclo completo de uma hospedagem: desde o cadastro de hóspedes e quartos até o controle de reservas, consumo de serviços internos e pagamentos.
+O **Hotel Paraiso** e um sistema ficticio de gerenciamento hoteleiro desenvolvido como trabalho final da disciplina de Banco de Dados I. O projeto modela e implementa o banco de dados relacional que suporta o ciclo completo de uma hospedagem: desde o cadastro de hospedes e quartos ate o controle de reservas, consumo de servicos internos e pagamentos.
 
-O modelo de dados foi projetado seguindo as regras de normalização até a **Terceira Forma Normal (3FN)**, garantindo integridade referencial, eliminação de redundâncias e consistência dos dados.
+O modelo de dados foi projetado seguindo as regras de normalizacao ate a **Terceira Forma Normal (3FN)**, garantindo integridade referencial, eliminacao de redundancias e consistencia dos dados.
 
 ---
 
 ## Requisitos Funcionais
 
-| ID | Descrição |
+| ID | Descricao |
 |----|-----------|
-| RF01 | O sistema deve permitir o cadastro de hóspedes com nome, CPF, contato e endereço |
-| RF02 | O sistema deve cadastrar quartos classificados por tipo (Solteiro, Duplo, Suíte) |
-| RF03 | O sistema deve registrar reservas vinculando hóspede, quarto e período de estadia |
-| RF04 | O sistema deve controlar o check-in e check-out real de cada reserva |
-| RF05 | O sistema deve registrar o consumo de serviços (restaurante, spa, lavanderia) por reserva |
-| RF06 | O sistema deve registrar pagamentos por reserva, permitindo múltiplos pagamentos parciais |
-| RF07 | O sistema deve permitir consultar a taxa de ocupação dos quartos em um período |
-| RF08 | O sistema deve listar as reservas por período com dados do hóspede e do quarto |
-| RF09 | O sistema deve gerar ranking dos quartos mais utilizados e dos hóspedes mais frequentes |
-| RF10 | O sistema deve consolidar o faturamento mensal e a receita por serviço |
+| RF01 | O sistema deve permitir o cadastro de hospedes com nome, CPF, contato e endereco |
+| RF02 | O sistema deve permitir a atualizacao dos dados cadastrais de um hospede |
+| RF03 | O sistema deve permitir buscar um hospede por CPF ou nome |
+| RF04 | O sistema deve permitir o cadastro de tipos de quarto com capacidade e preco por diaria |
+| RF05 | O sistema deve permitir o cadastro de quartos vinculados a um tipo |
+| RF06 | O sistema deve permitir atualizar o status de um quarto (disponivel, ocupado, manutencao, reservado) |
+| RF07 | O sistema deve permitir registrar uma reserva vinculando hospede, quarto e periodo de estadia |
+| RF08 | O sistema deve permitir cancelar uma reserva ainda nao iniciada |
+| RF09 | O sistema deve registrar o check-in real de uma reserva confirmada |
+| RF10 | O sistema deve registrar o check-out real de uma reserva com calculo do valor total |
+| RF11 | O sistema deve listar as reservas de um hospede, com filtro por status |
+| RF12 | O sistema deve listar as reservas de um quarto em um periodo informado |
+| RF13 | O sistema deve impedir que um quarto seja reservado em periodos sobrepostos |
+| RF14 | O sistema deve permitir o cadastro de servicos oferecidos pelo hotel com nome, preco e categoria |
+| RF15 | O sistema deve registrar o consumo de servicos durante uma reserva ativa |
+| RF16 | O sistema deve registrar pagamentos por reserva, permitindo multiplos pagamentos parciais |
+| RF17 | O sistema deve consultar o saldo pendente de pagamento de uma reserva |
+| RF18 | O sistema deve emitir relatorio de taxa de ocupacao dos quartos por periodo |
+| RF19 | O sistema deve emitir relatorio de hospedes mais frequentes com total de estadias e ticket medio |
+| RF20 | O sistema deve emitir relatorio de faturamento mensal consolidado por forma de pagamento |
 
-## Requisitos Não Funcionais
+## Requisitos Nao Funcionais
 
-| ID | Descrição |
+| ID | Descricao |
 |----|-----------|
-| RNF01 | O banco de dados deve ser implementado em **PostgreSQL** (versão 14 ou superior) |
-| RNF02 | O modelo deve estar normalizado até a **3FN** |
-| RNF03 | Todos os campos obrigatórios devem ser protegidos com `NOT NULL` |
-| RNF04 | CPFs devem ser armazenados somente com dígitos numéricos e validados via `CHECK` |
-| RNF05 | Valores monetários devem usar o tipo `NUMERIC(10,2)` para precisão decimal |
-| RNF06 | Datas de check-out devem ser sempre posteriores às datas de check-in (regra de negócio via `CHECK`) |
+| RNF01 | O banco de dados deve ser implementado em **PostgreSQL** (versao 14 ou superior) |
+| RNF02 | O modelo deve estar normalizado ate a **3FN** |
+| RNF03 | Todos os campos obrigatorios devem ser protegidos com `NOT NULL` |
+| RNF04 | CPFs devem ser armazenados somente com digitos numericos e validados via `CHECK` |
+| RNF05 | Valores monetarios devem usar o tipo `NUMERIC(10,2)` para precisao decimal |
+| RNF06 | Datas de checkout devem ser sempre posteriores as datas de checkin (via `CHECK`) |
 | RNF07 | Os status de reservas, quartos e pagamentos devem aceitar apenas valores predefinidos (`CHECK`) |
-| RNF08 | Exclusões de registros pai (hóspede, quarto) não devem ser permitidas se houver reservas vinculadas (`RESTRICT`) |
-| RNF09 | O histórico de preços dos serviços deve ser preservado no momento do consumo |
-| RNF10 | O sistema deve suportar consultas eficientes sobre períodos de datas por meio de índices |
+| RNF08 | Exclusoes de registros pai nao devem ser permitidas se houver registros filhos vinculados (`RESTRICT`) |
+| RNF09 | O preco de um servico deve ser registrado no momento do consumo para preservar o historico financeiro |
+| RNF10 | Consultas por periodo de datas devem ser suportadas por indices para garantir desempenho |
 
 ---
 
@@ -49,15 +59,15 @@ O modelo de dados foi projetado seguindo as regras de normalização até a **Te
 
 ```mermaid
 erDiagram
-    HOSPEDES {
-        serial   id               PK
-        varchar  nome
-        char     cpf              UK
-        varchar  email
-        varchar  telefone
-        date     data_nascimento
-        varchar  cidade
-        char     estado
+    HOSPEDE {
+        serial    id               PK
+        varchar   nome
+        char      cpf              UK
+        varchar   email
+        varchar   telefone
+        date      data_nascimento
+        varchar   cidade
+        char      estado
         timestamp data_cadastro
     }
     TIPO_QUARTO {
@@ -67,23 +77,23 @@ erDiagram
         smallint capacidade
         numeric  preco_diaria
     }
-    QUARTOS {
+    QUARTO {
         serial   id               PK
         char     numero           UK
         smallint andar
         int      tipo_quarto_id   FK
         varchar  status
     }
-    FUNCIONARIOS {
-        serial   id               PK
-        varchar  nome
-        char     cpf              UK
-        varchar  cargo
-        numeric  salario
-        date     data_admissao
-        date     data_demissao
+    FUNCIONARIO {
+        serial  id               PK
+        varchar nome
+        char    cpf              UK
+        varchar cargo
+        numeric salario
+        date    data_admissao
+        date    data_demissao
     }
-    RESERVAS {
+    RESERVA {
         serial    id                      PK
         int       hospede_id              FK
         int       quarto_id               FK
@@ -96,42 +106,42 @@ erDiagram
         varchar   status
         numeric   valor_total
     }
-    SERVICOS {
-        serial  id         PK
-        varchar nome        UK
+    SERVICO {
+        serial  id        PK
+        varchar nome      UK
         text    descricao
         numeric preco
         varchar categoria
     }
-    CONSUMO_SERVICOS {
-        serial    id              PK
-        int       reserva_id      FK
-        int       servico_id      FK
-        int       funcionario_id  FK
+    CONSUMO_SERVICO {
+        serial    id             PK
+        int       reserva_id     FK
+        int       servico_id     FK
+        int       funcionario_id FK
         smallint  quantidade
         numeric   valor_unitario
         timestamp data_consumo
     }
-    PAGAMENTOS {
-        serial    id               PK
-        int       reserva_id       FK
+    PAGAMENTO {
+        serial    id              PK
+        int       reserva_id      FK
         timestamp data_pagamento
         numeric   valor
         varchar   forma_pagamento
         varchar   status
     }
 
-    HOSPEDES        ||--o{ RESERVAS          : "realiza"
-    QUARTOS         ||--o{ RESERVAS          : "alocado em"
-    TIPO_QUARTO     ||--o{ QUARTOS           : "classifica"
-    FUNCIONARIOS    ||--o{ RESERVAS          : "registra"
-    RESERVAS        ||--o{ CONSUMO_SERVICOS  : "gera"
-    SERVICOS        ||--o{ CONSUMO_SERVICOS  : "incluído em"
-    RESERVAS        ||--o{ PAGAMENTOS        : "gera"
-    FUNCIONARIOS    ||--o{ CONSUMO_SERVICOS  : "registra"
+    HOSPEDE         ||--o{ RESERVA          : "realiza"
+    QUARTO          ||--o{ RESERVA          : "alocado em"
+    TIPO_QUARTO     ||--o{ QUARTO           : "classifica"
+    FUNCIONARIO     ||--o{ RESERVA          : "registra"
+    RESERVA         ||--o{ CONSUMO_SERVICO  : "gera"
+    SERVICO         ||--o{ CONSUMO_SERVICO  : "incluido em"
+    RESERVA         ||--o{ PAGAMENTO        : "gera"
+    FUNCIONARIO     ||--o{ CONSUMO_SERVICO  : "registra"
 ```
 
-> O modelo lógico detalhado com justificativas de normalização está em [`docs/diagrama-relacional.md`](docs/diagrama-relacional.md).
+> O modelo logico detalhado com justificativas de normalizacao esta em [`docs/diagrama-relacional.md`](docs/diagrama-relacional.md).
 
 ---
 
@@ -140,29 +150,29 @@ erDiagram
 | Tecnologia | Finalidade |
 |------------|------------|
 | PostgreSQL 16 | Sistema Gerenciador de Banco de Dados (SGBD) |
-| SQL (DDL / DML) | Criação do esquema, constraints, índices e consultas |
+| SQL (DDL / DML) | Criacao do esquema, constraints, indices e consultas |
 | Git / GitHub | Versionamento e entrega do projeto |
 
 ---
 
-## Estrutura do repositório
+## Estrutura do repositorio
 
 ```
 bd1-exemplo-hotel/
 ├── docs/
-│   ├── diagrama-relacional.md   # Modelo lógico com cardinalidades e normalização
-│   └── dicionario-de-dados.md  # Dicionário de dados completo (8 tabelas)
+│   ├── diagrama-relacional.md   # Modelo logico com cardinalidades e normalizacao
+│   └── dicionario-de-dados.md  # Dicionario de dados completo (8 tabelas)
 └── sql/
-    ├── 01_create_database.sql   # Criação do banco de dados
+    ├── 01_create_database.sql   # Criacao do banco de dados
     ├── 02_create_tables.sql     # Tabelas e constraints (PK, FK, UK, CHECK, DEFAULT)
-    ├── 03_indexes.sql           # Índices para otimização de consultas
+    ├── 03_indexes.sql           # Indices para otimizacao de consultas
     ├── 04_dados_exemplo.sql     # Dados de exemplo para testes
-    └── 05_consultas.sql         # 8 relatórios gerenciais
+    └── 05_consultas.sql         # 8 relatorios gerenciais
 ```
 
 ## Como executar
 
-Pré-requisito: PostgreSQL 14 ou superior instalado.
+Pre-requisito: PostgreSQL 14 ou superior instalado.
 
 ```bash
 # 1. Cria o banco de dados
@@ -171,13 +181,13 @@ psql -U postgres -f sql/01_create_database.sql
 # 2. Cria as tabelas e constraints
 psql -U postgres -d hotel_paraiso -f sql/02_create_tables.sql
 
-# 3. Cria os índices
+# 3. Cria os indices
 psql -U postgres -d hotel_paraiso -f sql/03_indexes.sql
 
 # 4. Insere dados de exemplo (opcional)
 psql -U postgres -d hotel_paraiso -f sql/04_dados_exemplo.sql
 
-# 5. Executa os relatórios
+# 5. Executa os relatorios
 psql -U postgres -d hotel_paraiso -f sql/05_consultas.sql
 ```
 
@@ -188,19 +198,23 @@ psql -U postgres -d hotel_paraiso -f sql/05_consultas.sql
 <table>
   <tr>
     <td align="center">
-      <img src="https://randomuser.me/api/portraits/women/44.jpg" width="100" style="border-radius:50%"><br/>
-      <strong>Ana Beatriz Ferreira da Silva</strong><br/>
-      Matrícula: 2024001
+      <img src="https://api.dicebear.com/9.x/avataaars/png?seed=Fulano&size=100" width="100"><br/>
+      <strong>Fulano de Tal</strong><br/>
+      Matricula: 2024001
     </td>
     <td align="center">
-      <img src="https://randomuser.me/api/portraits/men/32.jpg" width="100" style="border-radius:50%"><br/>
-      <strong>Carlos Eduardo Mendonça</strong><br/>
-      Matrícula: 2024002
+      <img src="https://api.dicebear.com/9.x/avataaars/png?seed=Beltrano&size=100" width="100"><br/>
+      <strong>Beltrano da Silva</strong><br/>
+      Matricula: 2024002
     </td>
     <td align="center">
-      <img src="https://randomuser.me/api/portraits/women/68.jpg" width="100" style="border-radius:50%"><br/>
-      <strong>Juliana Ramos Pereira</strong><br/>
-      Matrícula: 2024003
+      <img src="https://api.dicebear.com/9.x/avataaars/png?seed=Fulana&size=100" width="100"><br/>
+      <strong>Fulana de Tal</strong><br/>
+      Matricula: 2024003
     </td>
   </tr>
 </table>
+
+---
+
+*Disciplina: Banco de Dados I — Ciencia da Computacao — UNOESC Sao Miguel do Oeste — 2026/01*
